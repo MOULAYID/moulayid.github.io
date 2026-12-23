@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="Explore three Excel Analytics case studies with figures from their published workbooks.">
+<title>Excel Analytics live demo — MOULAYID</title>
+<link rel="stylesheet" href="../../../styles.css?v=8">
+<link rel="stylesheet" href="demo.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="../../../" aria-label="MOULAYID, home"><span aria-hidden="true">&gt;_</span> MOULAYID</a>
+<nav aria-label="Main navigation"><a href="../">Excel Analytics project</a><a href="../../../#work">All projects</a></nav>
+</div></header>
+<main id="main" class="wrap workbook">
+<p class="eyebrow">INTERACTIVE WORKBOOK SUMMARIES</p>
+<h1>Excel Analytics</h1>
+<p class="intro">Explore retail sales, New York taxi demand, and credit card complaints using the published workbooks’ prepared data.</p>
+<p id="load-status" role="status">Loading workbook summaries…</p>
+<noscript><p>Enable JavaScript to explore the case studies.</p></noscript>
+<div id="workbook" hidden>
+<div class="controls">
+<label>Case study <select id="study"></select></label>
+<label><span id="segment-label">Segment</span> <select id="segment"></select></label>
+<label>Metric <select id="metric"></select></label>
+</div>
+<p class="note" id="period"></p>
+<dl class="metrics" aria-live="polite">
+<div><dt>Selected total</dt><dd id="total"></dd></div>
+<div><dt>Peak period</dt><dd id="peak"></dd></div>
+<div><dt>Peak value</dt><dd id="peak-value"></dd></div>
+</dl>
+<section class="panel" aria-labelledby="chart-title">
+<h2 id="chart-title">Trend</h2>
+<canvas id="chart" aria-hidden="true"></canvas>
+<details><summary>View exact values</summary>
+<table><thead><tr><th scope="col" id="axis-label"></th><th scope="col" id="value-label"></th></tr></thead><tbody id="values"></tbody></table>
+</details>
+</section>
+<p class="note">Source: <a id="source"></a>. Figures come from the workbook’s prepared data. See <a href="../">the project page</a> for report previews and methodology.</p>
+</div>
+</main>
+</body>
+</html>
