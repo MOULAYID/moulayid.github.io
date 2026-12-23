@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A local tool that compares a SQL rewrite against a baseline and saves a small, reproducible fixture when their results differ.">
+<meta name="theme-color" content="#0b0e14">
+<title>SQLCountercase — MOULAYID</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=3">
+<script src="../../site.js?v=3" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="../../" aria-label="MOULAYID, home"><span aria-hidden="true">&gt;_</span> MOULAYID</a>
+<nav aria-label="Main navigation"><a href="../../#work">Work</a><a href="../../#about">About</a><a href="https://apify.com/moulayid">Apify ↗</a></nav>
+</div></header>
+<main id="main" class="wrap project-page">
+<a class="project-back" href="../../#work">← All projects</a>
+<header class="project-header">
+<p class="eyebrow">DATA QUALITY</p>
+<h1>SQLCountercase</h1>
+<p class="intro">A local tool that compares a SQL rewrite against a baseline and saves a small, reproducible fixture when their results differ.</p>
+<p class="tags">Python · SQLite · SQL · dbt</p>
+<div class="project-actions"><a class="button" href="https://pypi.org/project/sqlcountercase/">View PyPI package ↗</a><a class="code-link" href="https://github.com/MOULAYID/sqlcountercase">View code ↗</a></div>
+</header>
+<div class="project-content">
+<section class="project-gallery" aria-labelledby="gallery-title">
+<h2 id="gallery-title">Terminal output</h2>
+<figure><pre class="project-output"><code>$ sqlcountercase compare …
+COUNTEREXAMPLE_FOUND
+
+observations.value = NULL
+COUNT(*)           = 1
+COUNT(value)       = 0
+
+$ sqlcountercase replay count-null.witness.json
+CONFIRMED</code></pre><figcaption>Abbreviated output from the bundled SQLite example.</figcaption></figure>
+</section>
+<section class="project-details">
+<h2>Project details</h2>
+<h3>Search and replay</h3><p>Give the CLI a schema and two queries. It tries bounded synthetic datasets in SQLite and stores a witness containing the fixture and both result sets when it finds a difference.</p>
+<h3>A one-row regression</h3><p>In the demo, the fixture has one row with a NULL value. COUNT(*) counts the row and returns 1. COUNT(value) skips the NULL and returns 0.</p>
+<h3>Interpreting results</h3><p>A replay confirms the recorded difference on the saved fixture. If the bounded search finishes without a witness, equivalence remains unresolved.</p>
+</section>
+</div>
+</main>
+<footer><div class="wrap footer"><a href="../../">MOULAYID</a><a href="#main">Back to top ↑</a></div></footer>
+
+</body>
+</html>
