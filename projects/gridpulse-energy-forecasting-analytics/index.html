@@ -21,11 +21,11 @@
 <main id="main" class="wrap project-page">
 <a class="project-back" href="../../#selected-projects">← Selected projects</a>
 <header class="project-header">
-<p class="eyebrow">ENERGY ANALYTICS · PROTOTYPE</p>
+<p class="eyebrow">ENERGY ANALYTICS · LIVE</p>
 <h1>GridPulse</h1>
 <p class="intro">An RTE electricity-demand pipeline for France, with Python data validation, PostgreSQL storage, and SQL reporting views for Power BI.</p>
 <p class="tags">Python · PostgreSQL · SQL · Power BI</p>
-<div class="project-actions"><a class="code-link" href="https://github.com/MOULAYID/gridpulse-energy-forecasting-analytics">View code ↗</a></div>
+<div class="project-actions"><a class="button" href="demo/">Open live demo ↗</a><a class="code-link" href="https://github.com/MOULAYID/gridpulse-energy-forecasting-analytics">View code ↗</a></div>
 </header>
 <div class="project-content">
 <section class="project-gallery" aria-labelledby="gallery-title">
@@ -37,6 +37,7 @@
 </section>
 <section class="project-details">
 <h2>Project details</h2>
+<h3>Interactive demo</h3><p>Explore the January 1–7, 2025 RTE snapshot by day. Inspect half-hourly readings, daily peaks, estimated energy, and coverage.</p>
 <h3>Ingestion and validation</h3><p>The Python pipeline loads half-hourly RTE observations and checks timestamps, units, gaps, and duplicate readings.</p>
 <h3>PostgreSQL and Power BI</h3><p>Idempotent loads feed hourly, daily, and completeness views. The views group by UTC and report estimated energy only when intervals are complete.</p>
 <h3>Power BI workbook</h3><p>The repository includes <code>powerbi/GridPulse.pbix</code>. Open it in Power BI Desktop to explore the report. To refresh it, point Power BI at your PostgreSQL instance after building the reporting views.</p>
