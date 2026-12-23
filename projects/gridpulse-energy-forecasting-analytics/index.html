@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=5">
-
+<link rel="stylesheet" href="../../styles.css?v=8">
+<script src="../../site.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +27,14 @@
 <p class="tags">Python · PostgreSQL · SQL · Power BI</p>
 <div class="project-actions"><a class="code-link" href="https://github.com/MOULAYID/gridpulse-energy-forecasting-analytics">View code ↗</a></div>
 </header>
-<div class="project-content project-content-text">
+<div class="project-content">
+<section class="project-gallery" aria-labelledby="gallery-title">
+<h2 id="gallery-title">Dashboard screenshot</h2>
+<figure><a class="preview" href="../../screenshots/gridpulse-power-bi.webp" aria-label="Enlarge screenshot: GridPulse Power BI dashboard showing half-hourly electricity demand, daily peaks, energy consumption, and data completeness">
+<img src="../../screenshots/gridpulse-power-bi.webp" width="1484" height="836" alt="GridPulse Power BI dashboard showing half-hourly electricity demand, daily peaks, energy consumption, and data completeness">
+<span class="preview-label" aria-hidden="true">Enlarge ↗</span></a>
+<figcaption>Power BI Desktop report showing French electricity demand for 1–7 January 2025, including daily peaks, energy consumption, and data coverage.</figcaption></figure>
+</section>
 <section class="project-details">
 <h2>Project details</h2>
 <h3>Ingestion and validation</h3><p>The Python pipeline loads half-hourly RTE observations and checks timestamps, units, gaps, and duplicate readings.</p>
@@ -39,5 +46,9 @@
 </main>
 <footer><div class="wrap footer"><a href="../../">MOULAYID</a><a href="#main">Back to top ↑</a></div></footer>
 
+<dialog id="screenshot-viewer" aria-labelledby="screenshot-caption">
+<div class="viewer-header"><p id="screenshot-caption"></p><form method="dialog"><button type="submit" autofocus>Close</button></form></div>
+<img alt="">
+</dialog>
 </body>
 </html>
