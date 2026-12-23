@@ -32,6 +32,7 @@
 <h2>Project details</h2>
 <h3>Ingestion and validation</h3><p>The Python pipeline loads half-hourly RTE observations and checks timestamps, units, gaps, and duplicate readings.</p>
 <h3>PostgreSQL and Power BI</h3><p>Idempotent loads feed hourly, daily, and completeness views. The views group by UTC and report estimated energy only when intervals are complete.</p>
+<h3>Power BI workbook</h3><p>The repository includes <code>powerbi/GridPulse.pbix</code>. Open it in Power BI Desktop to explore the report. To refresh it, point Power BI at your PostgreSQL instance after building the reporting views.</p>
 <h3>Next milestone</h3><p>Extend the observation window, add weather features, and compare day-ahead forecasts with seasonal baselines. The repository includes the implemented pipeline and reporting views.</p>
 </section>
 </div>
