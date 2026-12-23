@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=5">
-
+<link rel="stylesheet" href="../../styles.css?v=8">
+<script src="../../site.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +27,14 @@
 <p class="tags">C · Contiki 2.7 · Cooja · Python</p>
 <div class="project-actions"><a class="code-link" href="https://github.com/MOULAYID/ciotas-contiki-cooja">View code ↗</a></div>
 </header>
-<div class="project-content project-content-text">
+<div class="project-content">
+<section class="project-gallery" aria-labelledby="gallery-title">
+<h2 id="gallery-title">Cooja simulation screenshot</h2>
+<figure><a class="preview" href="../../screenshots/ciotas-cooja.webp" aria-label="Enlarge screenshot: Original CIoTAS simulation in Cooja showing a 20-mote network, discovery messages, and the event timeline">
+<img src="../../screenshots/ciotas-cooja.webp" width="1366" height="717" alt="Original CIoTAS simulation in Cooja showing a 20-mote network, discovery messages, and the event timeline">
+<span class="preview-label" aria-hidden="true">Enlarge ↗</span></a>
+<figcaption>Original CIoTAS simulation capture showing the 20-mote topology, discovery responses in the mote log, and the Cooja event timeline.</figcaption></figure>
+</section>
 <section class="project-details">
 <h2>Project details</h2>
 <h3>Simulation cases</h3><p>Saved scenarios isolate immediate local success, a local retry, and fallback to a modeled cloud shadow.</p>
@@ -38,5 +45,9 @@
 </main>
 <footer><div class="wrap footer"><a href="../../">MOULAYID</a><a href="#main">Back to top ↑</a></div></footer>
 
+<dialog id="screenshot-viewer" aria-labelledby="screenshot-caption">
+<div class="viewer-header"><p id="screenshot-caption"></p><form method="dialog"><button type="submit" autofocus>Close</button></form></div>
+<img alt="">
+</dialog>
 </body>
 </html>
