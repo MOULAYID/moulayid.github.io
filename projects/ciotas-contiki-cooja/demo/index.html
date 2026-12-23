@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare measured local retries and cloud-shadow fallback from the 20-mote CIoTAS experiments in Cooja.">
+<meta name="theme-color" content="#0b0e14">
+<title>CIoTAS live demo — MOULAYID</title>
+<link rel="stylesheet" href="../../../styles.css?v=8">
+<link rel="stylesheet" href="demo.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="../../../" aria-label="MOULAYID, home"><span aria-hidden="true">&gt;_</span> MOULAYID</a>
+<nav aria-label="Main navigation"><a href="../">CIoTAS project</a><a href="../../../#work">All projects</a></nav>
+</div></header>
+<main id="main" class="wrap experiment">
+<p class="eyebrow">CONTIKI 2.7 · 20-MOTE COOJA EXPERIMENT</p>
+<h1>CIoTAS</h1>
+<p class="intro">Explore how local retries and cloud-shadow fallback affected 72 recorded Cooja runs.</p>
+<p id="load-status" role="status">Loading recorded runs…</p>
+<noscript><p>Enable JavaScript to explore the experiment.</p></noscript>
+<div id="demo" hidden>
+<div class="field-grid" role="group" aria-label="Experiment settings">
+<label>Local workload <select id="workload"><option value="local-first">First provider responds</option><option value="local-third" selected>Third provider responds</option><option value="all-local-silent">All providers silent</option></select></label>
+<label>Cloud shadow <select id="shadow"><option value="up">Available</option><option value="down" selected>Unresponsive</option></select></label>
+<label>Retry policy <select id="policy"><option value="all">Try all providers</option><option value="cap-2">Two attempts</option><option value="cap-1">One attempt</option><option value="adaptive" selected>Adaptive retry</option></select></label>
+<label>Simulation seed <select id="seed"><option>123456</option><option>424242</option><option>8675309</option></select></label>
+</div>
+<dl class="run-metrics">
+<div><dt>Recorded outcome</dt><dd id="outcome"></dd></div>
+<div><dt>Time to outcome</dt><dd id="terminal"></dd></div>
+<div><dt>Radio frames</dt><dd id="frames"></dd></div>
+<div><dt>Local attempts</dt><dd id="attempts"></dd></div>
+</dl>
+<section class="experiment-panel" aria-labelledby="replay-title">
+<div class="panel-heading"><h2 id="replay-title">Request replay</h2><div class="replay-controls">
+<button type="button" id="play">Play</button><button type="button" id="step">Step</button><button type="button" id="reset">Reset</button>
+</div></div>
+<div class="route" aria-hidden="true">
+<span data-node="requester">Requesting mote</span><span data-node="local">Local providers</span><span data-node="shadow">Cloud shadow</span>
+</div>
+<p class="replay-state" id="phase" role="status"></p>
+<p class="demo-note">The replay shows request phases inferred from recorded outcomes and attempt counts. Playback speed is illustrative.</p>
+</section>
+<section class="experiment-panel" aria-labelledby="compare-title">
+<h2 id="compare-title">Compare retry policies</h2>
+<table><thead><tr><th scope="col">Policy</th><th scope="col">Outcome</th><th scope="col">Time</th><th scope="col">Frames</th><th scope="col">Attempts</th></tr></thead><tbody id="comparison"></tbody></table>
+<p class="demo-note">All four rows use the same workload, shadow condition, and seed. Times run until a result or terminal failure.</p>
+</section>
+<p class="demo-note">Measurements come from <code>cooja/comparison-20-adaptive.csv</code> in the project repository. To rerun the firmware and scenarios in Cooja, see <a href="../">the project page</a>.</p>
+</div>
+</main>
+</body>
+</html>
