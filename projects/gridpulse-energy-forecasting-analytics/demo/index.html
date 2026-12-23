@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore France electricity demand using seven days of half-hourly RTE observations.">
+<meta name="theme-color" content="#0b0e14">
+<title>GridPulse live demo — MOULAYID</title>
+<link rel="stylesheet" href="../../../styles.css?v=8">
+<link rel="stylesheet" href="demo.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="../../../" aria-label="MOULAYID, home"><span aria-hidden="true">&gt;_</span> MOULAYID</a>
+<nav aria-label="Main navigation"><a href="../">GridPulse project</a><a href="../../../#work">All projects</a></nav>
+</div></header>
+<main id="main" class="wrap demo">
+<div class="demo-heading">
+<div><p class="eyebrow">RTE HISTORICAL SNAPSHOT · 1–7 JAN 2025</p>
+<h1>GridPulse</h1>
+<p class="intro">Explore a week of half-hourly electricity demand in France. All times are UTC.</p></div>
+<label id="period-control" class="period" hidden>Period <select id="period"><option value="all">All seven days</option></select></label>
+</div>
+<p id="load-status" role="status">Loading observations…</p>
+<noscript><p>Enable JavaScript to explore the readings.</p></noscript>
+<div id="dashboard" hidden>
+<dl class="metrics">
+<div><dt>Peak demand</dt><dd id="peak"></dd></div>
+<div><dt>Average demand</dt><dd id="average"></dd></div>
+<div><dt>Estimated energy</dt><dd id="energy"></dd></div>
+<div><dt>Data coverage</dt><dd id="coverage"></dd></div>
+</dl>
+<section class="chart-panel" aria-labelledby="chart-title">
+<div class="chart-heading"><h2 id="chart-title">Electricity demand</h2><output id="reading" for="point"></output></div>
+<canvas id="demand-chart" aria-hidden="true"></canvas>
+<label class="reading-control">Inspect a half-hour reading <input id="point" type="range" min="0" value="0"></label>
+</section>
+<section class="daily-panel" aria-labelledby="daily-title">
+<h2 id="daily-title">Daily summary</h2>
+<table><thead><tr><th scope="col">Date (UTC)</th><th scope="col">Peak (GW)</th><th scope="col">Energy (GWh)</th><th scope="col">Readings</th></tr></thead><tbody id="daily"></tbody></table>
+</section>
+</div>
+<p class="source-note">Source: <a href="https://odre.opendatasoft.com/explore/dataset/eco2mix-national-cons-def/information/">RTE éCO2mix on ODRÉ</a>, <a href="https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf">Open Licence 2.0</a>. Estimated energy integrates each 30-minute demand reading. The demo uses a fixed historical snapshot.</p>
+</main>
+</body>
+</html>

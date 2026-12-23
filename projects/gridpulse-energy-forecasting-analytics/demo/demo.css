@@ -1,0 +1,27 @@
+.demo { padding-block: 42px 72px; }
+.demo-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 22px; }
+.demo h1 { font-size: clamp(2.7rem, 7vw, 5.2rem); }
+.demo .intro { max-width: 52ch; margin: 14px 0 0; }
+.period { display: grid; gap: 5px; font-size: .88rem; font-weight: 800; }
+.period select { min-height: 42px; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); font: inherit; }
+.period select:focus-visible, .reading-control input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+.metrics div, .chart-panel, .daily-panel { padding: clamp(12px, 2vw, 21px); border: 1px solid var(--line); border-radius: 11px; background: var(--panel); }
+.metrics dt, .reading-control, .source-note { color: var(--muted); font-size: .84rem; }
+.metrics dd { margin: 4px 0 0; color: var(--accent); font: 500 clamp(.94rem, 2.8vw, 1.7rem)/1.2 var(--mono); }
+.chart-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.demo h2 { font-size: clamp(1.25rem, 3vw, 1.9rem); }
+.chart-heading output { color: var(--accent); font: .85rem/1.5 var(--mono); }
+#demand-chart { display: block; width: 100%; height: clamp(230px, 38vw, 340px); margin-block: 8px 4px; cursor: crosshair; }
+.reading-control { display: grid; gap: 6px; }
+.reading-control input { width: 100%; margin: 0; accent-color: var(--accent); }
+.daily-panel { margin-top: 14px; overflow-x: auto; }
+.daily-panel table { width: 100%; border-collapse: collapse; margin-top: 10px; text-align: left; font-size: .88rem; }
+.daily-panel th, .daily-panel td { padding: 8px 6px; border-bottom: 1px solid var(--line); }
+.daily-panel td { font-variant-numeric: tabular-nums; }
+.source-note { max-width: 78ch; margin: 20px 0 0; }
+.source-note a { color: var(--accent); text-decoration: underline; }
+@media (max-width: 650px) {
+  .demo { padding-block: 32px 48px; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
