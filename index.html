@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
-<script src="site.js?v=4" defer></script>
+<link rel="stylesheet" href="styles.css?v=8">
+<script src="site.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -57,9 +57,15 @@
 <div class="section-head"><h2>Projects</h2></div>
 <div class="project-controls" hidden>
 <div class="project-search" role="search" aria-label="Project catalogue">
-<label for="project-search">Search projects</label>
 <div class="project-search-row">
+<div class="project-query">
+<label for="project-search">Search projects</label>
 <input id="project-search" type="search" placeholder="Search by name, topic, or technology" autocomplete="off">
+</div>
+<div class="project-status">
+<label for="project-status">Status</label>
+<select id="project-status"><option value="all">All statuses</option></select>
+</div>
 <button class="reset-filters" type="button">Reset filters</button>
 </div>
 </div>

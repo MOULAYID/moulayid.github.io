@@ -2,6 +2,7 @@ const controls = document.querySelector(".project-controls");
 
 if (controls) {
   const search = controls.querySelector("input[type=search]");
+  const statusFilter = controls.querySelector("#project-status");
   const filters = [...controls.querySelectorAll("button[data-filter]")];
   const status = controls.querySelector("#filter-status");
   const groups = [...document.querySelectorAll(".selected-work, .catalogue")];
@@ -16,9 +17,30 @@ if (controls) {
     const projectPath = content.querySelector("h4 a").getAttribute("href");
     const categoryText = categories.map((category) => categoryNames.get(category)).join(" ");
     const keywords = element.dataset.keywords || "";
-    const text = normalize([content.textContent, projectPath, categoryText, keywords].join(" "));
-    return { element, group, categories, text };
+    const statusLabel = element.querySelector(".status-badge");
+    const projectStatus = statusLabel.textContent.trim();
+    const text = normalize([content.textContent, projectPath, categoryText, keywords, projectStatus].join(" "));
+
+    const badge = document.createElement("button");
+    badge.type = "button";
+    badge.className = statusLabel.className;
+    badge.textContent = projectStatus;
+    badge.title = statusLabel.title;
+    badge.setAttribute("aria-label", "Filter by status: " + projectStatus);
+    badge.addEventListener("click", () => {
+      statusFilter.value = statusFilter.value === projectStatus ? "all" : projectStatus;
+      updateResults();
+      statusFilter.focus();
+    });
+    statusLabel.replaceWith(badge);
+
+    return { element, group, categories, text, badge, projectStatus };
   }));
+
+  const statuses = [...new Set(projects.map(({ projectStatus }) => projectStatus))];
+  for (const projectStatus of statuses.sort((a, b) => a.localeCompare(b))) {
+    statusFilter.add(new Option(projectStatus, projectStatus));
+  }
 
   let activeCategory = "all";
 
@@ -28,9 +50,13 @@ if (controls) {
     const visibleGroups = new Set();
     let count = 0;
 
-    for (const { element, group, categories, text } of projects) {
+    const selectedStatus = statusFilter.value;
+    for (const { element, group, categories, text, badge, projectStatus } of projects) {
       const inCategory = activeCategory === "all" || categories.includes(activeCategory);
-      const matches = inCategory && terms.every((term) => text.includes(term));
+      const statusSelected = projectStatus === selectedStatus;
+      const inStatus = selectedStatus === "all" || statusSelected;
+      const matches = inCategory && inStatus && terms.every((term) => text.includes(term));
+      badge.setAttribute("aria-pressed", String(statusSelected));
       element.hidden = !matches;
       if (matches) {
         count++;
@@ -52,11 +78,13 @@ if (controls) {
 
   controls.hidden = false;
   search.addEventListener("input", updateResults);
+  statusFilter.addEventListener("change", updateResults);
   for (const button of filters) {
     button.addEventListener("click", () => selectCategory(button.dataset.filter));
   }
   controls.querySelector(".reset-filters").addEventListener("click", () => {
     search.value = "";
+    statusFilter.value = "all";
     selectCategory("all");
     search.focus();
   });
