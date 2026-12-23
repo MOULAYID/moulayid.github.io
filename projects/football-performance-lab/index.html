@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A starter repository for a football performance analysis project.">
+<meta name="description" content="A Streamlit player explorer with cross-league comparisons and performance histories, backed by an audited DuckDB warehouse.">
 <meta name="theme-color" content="#0b0e14">
 <title>Football Performance Lab — MOULAYID</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=5">
-
+<link rel="stylesheet" href="../../styles.css?v=8">
+<script src="../../site.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,20 +21,33 @@
 <main id="main" class="wrap project-page">
 <a class="project-back" href="../../#selected-projects">← Selected projects</a>
 <header class="project-header">
-<p class="eyebrow">STARTER REPOSITORY</p>
+<p class="eyebrow">SPORTS ANALYTICS · PROTOTYPE</p>
 <h1>Football Performance Lab</h1>
-<p class="intro">A starter repository for a football performance analysis project.</p>
-
+<p class="intro">A Streamlit player explorer with cross-league comparisons and performance histories, backed by an audited DuckDB warehouse.</p>
+<p class="tags">Python · Streamlit · DuckDB · Plotly</p>
 <div class="project-actions"><a class="code-link" href="https://github.com/MOULAYID/football-performance-lab">View code ↗</a></div>
 </header>
-<div class="project-content project-content-text">
+<div class="project-content">
+<section class="project-gallery" aria-labelledby="gallery-title">
+<h2 id="gallery-title">Dashboard screenshot</h2>
+<figure><a class="preview" href="../../screenshots/football-performance-lab.webp" aria-label="Enlarge screenshot: Football Performance Lab player explorer showing filters and synthetic player statistics">
+<img src="../../screenshots/football-performance-lab.webp" width="1440" height="1000" alt="Football Performance Lab player explorer showing filters and synthetic player statistics">
+<span class="preview-label" aria-hidden="true">Enlarge ↗</span></a>
+<figcaption>The local Streamlit app running with synthetic player and match data.</figcaption></figure>
+</section>
 <section class="project-details">
 <h2>Project details</h2>
-<h3>Current status</h3><p>The repository currently contains a title-only README and a Git ignore file. Project methods, data, and results have yet to be documented.</p>
+<h3>Explore and compare players</h3><p>Filter by league, season, name, position, and minutes. Compare up to four players across seasons or leagues, and review historical club stints and performance trends.</p>
+<h3>Data coverage</h3><p>The documented warehouse snapshot covers five European leagues from 2021/22 through 2025/26, with 8,908 matches and 272,457 player appearances. The interface flags incomplete coverage and unavailable metrics.</p>
+<h3>Reproduce the explorer</h3><p>The repository includes the Streamlit app, the DuckDB build workflow, and validation tests. Source data is obtained separately.</p>
 </section>
 </div>
 </main>
 <footer><div class="wrap footer"><a href="../../">MOULAYID</a><a href="#main">Back to top ↑</a></div></footer>
 
+<dialog id="screenshot-viewer" aria-labelledby="screenshot-caption">
+<div class="viewer-header"><p id="screenshot-caption"></p><form method="dialog"><button type="submit" autofocus>Close</button></form></div>
+<img alt="">
+</dialog>
 </body>
 </html>
