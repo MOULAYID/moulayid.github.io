@@ -1,23 +1,68 @@
-const filterGroup = document.querySelector(".filters");
+const controls = document.querySelector(".project-controls");
 
-if (filterGroup) {
-  const filters = [...filterGroup.querySelectorAll("button")];
-  const projects = [...document.querySelectorAll("[data-category]")];
-  const status = document.querySelector("#filter-status");
+if (controls) {
+  const search = controls.querySelector("input[type=search]");
+  const filters = [...controls.querySelectorAll("button[data-filter]")];
+  const status = controls.querySelector("#filter-status");
+  const groups = [...document.querySelectorAll(".selected-work, .catalogue")];
+  const categoryNames = new Map(filters.map((button) => [button.dataset.filter, button.textContent]));
 
-  filterGroup.hidden = false;
-  filterGroup.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-filter]");
-    if (!button) return;
-    for (const filter of filters) filter.setAttribute("aria-pressed", String(filter === button));
-    const category = button.dataset.filter;
-    for (const project of projects) {
-      project.hidden = category !== "all" && !project.dataset.category.split(" ").includes(category);
+  const normalize = (text) => text.toLowerCase().normalize("NFD")
+    .replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+  const projects = groups.flatMap((group) => [...group.querySelectorAll("[data-category]")].map((element) => {
+    const categories = element.dataset.category.split(" ");
+    const content = element.querySelector(".card") || element.firstElementChild;
+    const projectPath = content.querySelector("h4 a").getAttribute("href");
+    const categoryText = categories.map((category) => categoryNames.get(category)).join(" ");
+    const keywords = element.dataset.keywords || "";
+    const text = normalize([content.textContent, projectPath, categoryText, keywords].join(" "));
+    return { element, group, categories, text };
+  }));
+
+  let activeCategory = "all";
+
+  function updateResults() {
+    const query = normalize(search.value);
+    const terms = query ? query.split(" ") : [];
+    const visibleGroups = new Set();
+    let count = 0;
+
+    for (const { element, group, categories, text } of projects) {
+      const inCategory = activeCategory === "all" || categories.includes(activeCategory);
+      const matches = inCategory && terms.every((term) => text.includes(term));
+      element.hidden = !matches;
+      if (matches) {
+        count++;
+        visibleGroups.add(group);
+      }
     }
-    const visible = projects.filter((project) => !project.hidden).length;
-    status.textContent = visible === 1 ? "1 project shown" : visible + " projects shown";
+
+    for (const group of groups) group.hidden = !visibleGroups.has(group);
+    status.textContent = count
+      ? (count === 1 ? "1 project" : count + " projects")
+      : "No matching projects. Try a different search or reset the filters.";
+  }
+
+  function selectCategory(category) {
+    activeCategory = category;
+    for (const button of filters) button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+    updateResults();
+  }
+
+  controls.hidden = false;
+  search.addEventListener("input", updateResults);
+  for (const button of filters) {
+    button.addEventListener("click", () => selectCategory(button.dataset.filter));
+  }
+  controls.querySelector(".reset-filters").addEventListener("click", () => {
+    search.value = "";
+    selectCategory("all");
+    search.focus();
   });
+  updateResults();
 }
+
 
 const viewer = document.querySelector("#screenshot-viewer");
 
