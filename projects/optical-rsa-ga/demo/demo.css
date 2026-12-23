@@ -1,0 +1,25 @@
+.explorer { padding-block: 42px 72px; }
+.explorer h1 { font-size: clamp(2.4rem, 6vw, 4.8rem); max-width: 20ch; }
+.explorer .intro { max-width: 60ch; }
+.controls, .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.controls label { display: block; font-size: .88rem; font-weight: 800; }
+.controls select, .controls input { display: block; width: 100%; margin-top: 6px; }
+.controls select { min-height: 42px; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); font: inherit; }
+.controls input { accent-color: var(--accent); }
+.controls output { color: var(--accent); padding-inline: .5em; }
+.controls :is(input, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.metrics { margin: 18px 0; }
+.metrics div, .panel { padding: clamp(12px, 2vw, 20px); border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.metrics dt, .note { color: var(--muted); font-size: .84rem; }
+.metrics dd { margin: 5px 0 0; color: var(--accent); font: 500 clamp(1rem, 3vw, 1.5rem)/1.35 var(--mono); }
+.panel { margin-bottom: 14px; }
+.panel h2 { font-size: clamp(1.25rem, 3vw, 1.9rem); }
+#chart { display: block; width: 100%; height: clamp(235px, 38vw, 360px); }
+.explorer table { width: 100%; margin-top: 10px; border-collapse: collapse; text-align: left; }
+.explorer th, .explorer td { padding: 7px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.note code { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .explorer { padding-block: 32px 48px; }
+  .controls { grid-template-columns: 1fr; }
+  .metrics { gap: 5px; }
+}

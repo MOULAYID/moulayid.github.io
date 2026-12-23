@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="Explore recorded trade-offs between routing cost and spectrum usage in elastic optical networks.">
+<title>Optical Network Spectrum Assignment live demo — MOULAYID</title>
+<link rel="stylesheet" href="../../../styles.css?v=8">
+<link rel="stylesheet" href="demo.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="../../../" aria-label="MOULAYID, home"><span aria-hidden="true">&gt;_</span> MOULAYID</a>
+<nav aria-label="Main navigation"><a href="../">Optical network project</a><a href="../../../#work">All projects</a></nav>
+</div></header>
+<main id="main" class="wrap explorer">
+<p class="eyebrow">ELASTIC OPTICAL NETWORKS</p>
+<h1>Optical Network Spectrum Assignment</h1>
+<p class="intro">Explore how much extra routing cost it took to use fewer spectrum slots in six recorded benchmarks.</p>
+<p id="load-status" role="status">Loading benchmark results…</p>
+<noscript><p>Enable JavaScript to explore the benchmark.</p></noscript>
+<div id="explorer" hidden>
+<div class="controls">
+<label>Demand instance <select id="instance"></select></label>
+<label>Benchmark method <select id="method">
+<option value="pooled">Pooled front</option><option value="nsga2">NSGA-II</option><option value="random">Random search</option><option value="cost_first_fit">Cost-first fit reference</option><option value="spectrum_ga">Spectrum-only GA reference</option>
+</select></label>
+<label>Maximum peak slot <output id="slot-value" for="budget"></output><input id="budget" type="range" min="1"></label>
+</div>
+<dl class="metrics" aria-live="polite">
+<div><dt>Visible points</dt><dd id="count"></dd></div>
+<div><dt>Lowest routing cost within limit</dt><dd id="cheapest"></dd></div>
+<div><dt>Lowest observed peak slot</dt><dd id="lowest"></dd></div>
+</dl>
+<section class="panel" aria-labelledby="chart-title">
+<h2 id="chart-title">Routing cost vs. peak slot</h2>
+<p class="note">Lower is better on both axes. The dashed line marks your slot limit. Muted points exceed it.</p>
+<canvas id="chart" aria-hidden="true"></canvas>
+</section>
+<section class="panel" aria-labelledby="points-title">
+<h2 id="points-title">Points within your slot limit</h2>
+<p id="empty" hidden>No recorded points meet the selected limit.</p>
+<table id="points-table"><thead><tr><th scope="col">Routing cost</th><th scope="col">Highest occupied slot</th></tr></thead><tbody id="points"></tbody></table>
+</section>
+<p class="note">Source: <code>results_pareto/fronts.csv</code> from the project repository. The points are observed benchmark results. Routing cost uses the input dataset's cost scale.</p>
+</div>
+</main>
+</body>
+</html>
