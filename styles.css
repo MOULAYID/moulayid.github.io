@@ -223,3 +223,19 @@ dialog img { display: block; width: 100%; height: auto; }
 button.status-badge { position: relative; z-index: 2; cursor: pointer; }
 button.status-badge:hover, button.status-badge[aria-pressed="true"] { border-color: var(--badge-text); }
 button.status-badge[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--badge-text); }
+.project-shortcuts { padding-block: 26px 30px; border-bottom: 1px solid var(--line); }
+.project-shortcuts h2 { margin-bottom: 14px; font-size: clamp(1.45rem, 3vw, 2.15rem); letter-spacing: -.045em; }
+.shortcut-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0; margin: 0; list-style: none; }
+.shortcut-grid a { display: grid; align-content: center; gap: 3px; height: 100%; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.shortcut-grid a:hover { border-color: var(--accent); }
+.shortcut-grid a > span { color: var(--muted); font: .78rem/1.35 var(--mono); }
+.shortcut-grid strong { font-size: .99rem; }
+.shortcut-grid strong span { color: var(--accent); margin-left: .3em; }
+.contact-section { padding-block: 42px; border-bottom: 1px solid var(--line); }
+.contact-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; }
+.contact-inner h2 { font-size: clamp(2rem,4vw,3rem); }
+.contact-inner p { max-width: 62ch; color: var(--muted); margin: 10px 0 0; }
+@media (max-width: 600px) {
+  .shortcut-grid { grid-template-columns: 1fr; }
+  .nav .home-nav { flex-wrap: wrap; justify-content: flex-end; }
+}
