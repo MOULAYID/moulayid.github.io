@@ -2773,7 +2773,6 @@
 
           <footer class="footer">
             <span id="footer-copy"></span>
-            <span id="footer-note"></span>
           </footer>
         </div>
       </section>
@@ -3864,7 +3863,6 @@
           { label: 'Malt', url: 'https://en.malt.fr/profile/moulayidrisdaouadi', frUrl: 'https://www.malt.fr/profile/moulayidrisdaouadi' }
           // Optional: add { label: 'LinkedIn', url: 'https://www.linkedin.com/in/YOUR-SLUG' }
         ],
-        footerNote: 'Self-contained HTML, CSS & vanilla JS · Ready for GitHub Pages'
       };
 
       /* Bilingual UI strings (EN / FR) */
@@ -3959,7 +3957,6 @@
           copyEmail: 'Copy email',
           copied: 'Copied!',
           sendMessage: 'Send message',
-          footerNote: 'Self-contained HTML, CSS & vanilla JS · Ready for GitHub Pages',
           dock: { top: 'Home', work: 'Work', about: 'About', contact: 'Contact', github: 'GitHub', apify: 'Apify' },
           modalHighlights: 'Key Highlights',
           modalTech: 'Technologies',
@@ -4073,7 +4070,6 @@
           copyEmail: 'Copier l’email',
           copied: 'Copié !',
           sendMessage: 'Envoyer un message',
-          footerNote: 'HTML, CSS & JS vanilla autonomes · Prêt pour GitHub Pages',
           dock: { top: 'Accueil', work: 'Projets', about: 'À propos', contact: 'Contact', github: 'GitHub', apify: 'Apify' },
           modalHighlights: 'Points clés',
           modalTech: 'Technologies',
@@ -4575,7 +4571,6 @@
           document.getElementById('mailto-btn').querySelector('span').textContent = t.sendMessage;
           document.getElementById('copy-email-label').textContent = t.copyEmail;
           document.getElementById('footer-copy').textContent = `© ${new Date().getFullYear()} ${PORTFOLIO_DATA.name}`;
-          document.getElementById('footer-note').textContent = t.footerNote;
 
           // Dock tooltips
           document.querySelectorAll('#dock .dock-item').forEach((item) => {
