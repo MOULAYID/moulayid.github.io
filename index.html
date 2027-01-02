@@ -32,6 +32,22 @@ body:has(.hero-showcase) .hero{position:relative;overflow:hidden;background:radi
  @keyframes portfolio-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reading-progress{display:none}}
+
+.hero.opening-scene,.opening-scene{min-height:100vh;min-height:100svh;display:grid;align-items:center;padding-block:clamp(48px,8vh,100px);scroll-margin-top:0}
+.opening-scene .hero-inner,.opening-inner{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.opening-inner{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,6vw,92px);align-items:center}
+.opening-scene:nth-of-type(2){background:radial-gradient(ellipse at 75% 45%,#1d3349,#101720 70%)}
+.opening-scene:nth-of-type(3){background:radial-gradient(ellipse at 75% 40%,#223951,#121929 70%)}
+.opening-copy h2{font-size:clamp(2.2rem,5vw,4.6rem);line-height:1.04;letter-spacing:-.05em}
+.opening-copy>p:not(.eyebrow){max-width:39ch;color:#c3cee0}
+.opening-actions,.opening-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.opening-nav a{color:#d5e8ff;border:1px solid #617899;border-radius:8px;padding:6px 10px;font-size:.82rem}
+.opening-nav a[aria-current=location]{background:#dcecff;color:#162338;border-color:#dcecff}
+.opening-shot{border:1px solid #536c8b;box-shadow:0 24px 60px #0006}
+.opening-shot img{object-fit:contain;background:#101a29}
+@media (max-width:760px){.opening-inner{grid-template-columns:1fr}.opening-scene .hero-inner,.opening-inner{width:min(100% - 32px,560px)}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
 </style>
 </head>
 <body>
@@ -42,19 +58,19 @@ body:has(.hero-showcase) .hero{position:relative;overflow:hidden;background:radi
 <nav class="home-nav" aria-label="Main navigation"><a href="#stack">Stack</a><a href="#work">Work</a><a href="#about">About</a><a href="https://apify.com/moulayid">Apify ↗</a></nav>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap hero-inner">
+<section class="hero opening-scene" id="opening-gridpulse"><div class="wrap hero-inner">
 <div class="hero-copy">
 <p class="eyebrow"><span class="dot"></span> DATA SCIENCE · ENGINEERING · ANALYTICS</p>
 <h1>MOULAYID<span aria-hidden="true">_</span></h1>
 <p class="intro">Business analysis, data engineering and AI. Tested Python/SQL pipelines, decision-support dashboards and explainable automation.</p>
-<a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+<a class="button" href="#opening-dataco">Scroll through projects <span aria-hidden="true">↓</span></a>
 </div>
 <aside class="hero-showcase" aria-label="Featured project preview">
-<div class="showcase-controls" hidden role="group" aria-label="Choose a project">
-<button type="button" aria-pressed="true" data-preview="0">GridPulse</button>
-<button type="button" aria-pressed="false" data-preview="1">Supply chain</button>
-<button type="button" aria-pressed="false" data-preview="2">Football</button>
-</div>
+<nav class="opening-nav" aria-label="Featured project navigation">
+<a href="#opening-gridpulse">GridPulse</a>
+<a href="#opening-dataco">Supply chain</a>
+<a href="#opening-football">Football</a>
+</nav>
 <a class="showcase-link" href="projects/gridpulse-energy-forecasting-analytics/">
 <img src="screenshots/gridpulse-power-bi.webp" width="1484" height="836" alt="GridPulse dashboard showing French electricity demand">
 <span class="showcase-caption"><strong>GridPulse</strong><span>Project details ↗</span></span>
@@ -62,6 +78,38 @@ body:has(.hero-showcase) .hero{position:relative;overflow:hidden;background:radi
 </aside>
 </div></section>
 
+<section class="opening-scene" id="opening-dataco" aria-labelledby="opening-dataco-title"><div class="wrap opening-inner">
+<div class="opening-copy">
+<p class="eyebrow">SUPPLY CHAIN ANALYTICS</p>
+<h2 id="opening-dataco-title">DataCo Supply Chain</h2>
+<p>Explore sales, profitability, and delivery performance across 180,519 order line items.</p>
+<div class="opening-actions"><a class="button" href="projects/dataco-supply-chain/">Project details ↗</a><a href="#opening-football">Next project <span aria-hidden="true">↓</span></a></div>
+<nav class="opening-nav" aria-label="Featured project navigation">
+<a href="#opening-gridpulse">GridPulse</a>
+<a href="#opening-dataco">Supply chain</a>
+<a href="#opening-football">Football</a>
+</nav>
+</div>
+<a class="showcase-link opening-shot" href="projects/dataco-supply-chain/" aria-label="Explore DataCo Supply Chain">
+<img src="screenshots/dataco.webp" width="1440" height="1000" alt="DataCo dashboard with sales, profitability, and delivery KPIs" loading="lazy">
+</a>
+</div></section>
+<section class="opening-scene" id="opening-football" aria-labelledby="opening-football-title"><div class="wrap opening-inner">
+<div class="opening-copy">
+<p class="eyebrow">SPORTS ANALYTICS</p>
+<h2 id="opening-football-title">Football Performance Lab</h2>
+<p>Compare football players across leagues and explore their performance histories in an interactive dashboard.</p>
+<div class="opening-actions"><a class="button" href="projects/football-performance-lab/">Project details ↗</a><a href="#selected-projects">See selected projects <span aria-hidden="true">↓</span></a></div>
+<nav class="opening-nav" aria-label="Featured project navigation">
+<a href="#opening-gridpulse">GridPulse</a>
+<a href="#opening-dataco">Supply chain</a>
+<a href="#opening-football">Football</a>
+</nav>
+</div>
+<a class="showcase-link opening-shot" href="projects/football-performance-lab/" aria-label="Explore Football Performance Lab">
+<img src="screenshots/football-performance-lab.webp?v=2" width="857" height="742" alt="Football Performance Lab player explorer with filters and statistics" loading="lazy">
+</a>
+</div></section>
 <section class="project-shortcuts" aria-labelledby="shortcuts-heading"><div class="wrap">
 <h2 id="shortcuts-heading">Start here</h2>
 <ul class="shortcut-grid">
@@ -172,31 +220,11 @@ body:has(.hero-showcase) .hero{position:relative;overflow:hidden;background:radi
 <footer><div class="wrap footer"><span>MOULAYID</span><a href="#">Back to top ↑</a></div></footer>
 <script>
 (() => {
-  const panel = document.querySelector(".hero-showcase");
-  const controls = panel.querySelector(".showcase-controls");
-  const link = panel.querySelector(".showcase-link");
-  const image = link.querySelector("img");
-  const title = link.querySelector("strong");
-  const projects = [
-    { title: "GridPulse", path: "gridpulse-energy-forecasting-analytics", image: "gridpulse-power-bi.webp", alt: "GridPulse dashboard showing French electricity demand" },
-    { title: "DataCo Supply Chain", path: "dataco-supply-chain", image: "dataco.webp", alt: "DataCo dashboard showing sales, profitability, and delivery performance" },
-    { title: "Football Performance Lab", path: "football-performance-lab", image: "football-performance-lab.webp?v=2", alt: "Football Performance Lab player explorer" }
-  ];
-  const buttons = [...controls.querySelectorAll("button")];
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      if (button.getAttribute("aria-pressed") === "true") return;
-      const project = projects[Number(button.dataset.preview)];
-      link.href = "projects/" + project.path + "/";
-      image.src = "screenshots/" + project.image;
-      image.alt = project.alt;
-      title.textContent = project.title;
-      for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
-      if (!motion.matches && image.animate) image.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 260 });
-    });
+  for (const scene of document.querySelectorAll(".opening-scene")) {
+    const current = scene.querySelector('.opening-nav a[href="#' + scene.id + '"]');
+    if (current) current.setAttribute("aria-current", "location");
   }
-  controls.hidden = false;
   const progress = document.querySelector(".reading-progress");
   let frame = 0;
   function showProgress() {
@@ -222,7 +250,7 @@ body:has(.hero-showcase) .hero{position:relative;overflow:hidden;background:radi
         }
       }
     }, { threshold: .12 });
-    for (const item of document.querySelectorAll(".project-card, .expertise h2, .about h2")) observer.observe(item);
+    for (const item of document.querySelectorAll(".opening-copy, .opening-shot, .project-card, .expertise h2, .about h2")) observer.observe(item);
   }
 })();
 </script>
