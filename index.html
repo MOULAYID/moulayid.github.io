@@ -38,6 +38,32 @@
  @keyframes homepage-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media (min-width:621px) and (max-width:850px){
+ .featured-grid .apify-tile{grid-column:1 / -1}
+ .apify-tile ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media (max-width:600px){
+ .hero .hero-inner{padding-block:27px 24px;gap:19px}
+ .hero .eyebrow{margin-bottom:10px;font-size:.67rem;letter-spacing:.08em}
+ .hero h1{margin-bottom:9px}
+ .hero .intro{margin:0 0 16px;font-size:1rem;line-height:1.55}
+ .hero .hero-copy>.button{min-height:44px;padding:8px 13px}
+ .hero .lead-preview{border-radius:12px}
+ .lead-preview>span{padding:9px 11px;font-size:.82rem;gap:8px}
+ .featured{padding-block:25px 32px}
+ .featured .section-head{gap:4px 12px;margin-bottom:14px}
+ .featured .section-head h2{margin-bottom:0}
+ .featured-grid{gap:12px}
+ .feature-tile{border-radius:12px}
+ .feature-tile>div{padding:14px}
+ .feature-tile p{line-height:1.5}
+ .feature-tile>img{aspect-ratio:2/1}
+}
+@media (max-width:380px){
+ .header .nav{display:grid;justify-items:start;gap:4px;padding-block:8px}
+ .nav .home-nav{justify-content:flex-start;column-gap:9px}
+}
 </style>
 </head>
 <body>
@@ -198,6 +224,25 @@
     }
   }, { threshold: .12 });
   for (const tile of document.querySelectorAll(".feature-tile")) observer.observe(tile);
+  const stack = document.querySelector(".stack-grid");
+  if (stack) {
+    const stackObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      stackObserver.disconnect();
+      if (reducedMotion.matches) return;
+      const tiles = [...stack.children];
+      const columns = getComputedStyle(stack).gridTemplateColumns.split(" ").length;
+      tiles.forEach((tile, index) => {
+        const column = index % columns;
+        const row = Math.floor(index / columns);
+        tile.animate(
+          [{ opacity: .55, transform: "translateX(-12px)" }, { opacity: 1, transform: "translateX(0)" }],
+          { duration: 340, delay: column * 70 + row * 50, easing: "ease-out", fill: "backwards" }
+        );
+      });
+    }, { threshold: .12 });
+    stackObserver.observe(stack);
+  }
 })();
 </script>
 </body></html>
