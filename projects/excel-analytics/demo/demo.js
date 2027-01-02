@@ -90,6 +90,14 @@ async function start() {
     datasets = await response.json();
     if (!ctx || datasets.length !== 3) throw new Error("Unavailable chart or summaries");
     datasets.forEach((item, index) => study.add(new Option(item.title, index)));
+    const requestedStudy = new URLSearchParams(location.search).get("study");
+    const studySlugs = new Map([
+      ["Retail sales and cancellations", "retail"],
+      ["NYC yellow taxi pickups", "nyc-taxi"],
+      ["CFPB credit card complaints", "cfpb"]
+    ]);
+    const requestedIndex = datasets.findIndex(item => studySlugs.get(item.title) === requestedStudy);
+    if (requestedIndex >= 0) study.selectedIndex = requestedIndex;
     get("workbook").hidden = false;
     status.hidden = true;
     setStudy();
