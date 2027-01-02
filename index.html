@@ -2544,6 +2544,166 @@
           max-width: none;
         }
       }
+
+      @media (max-width: 600px) {
+        .topbar-inner {
+          gap: 8px;
+        }
+
+        .topbar .brand {
+          flex: 1 1 0;
+          min-width: 0;
+          gap: 7px;
+          white-space: normal;
+          line-height: 1.15;
+        }
+
+        .topbar .brand-mark {
+          flex: 0 0 30px;
+        }
+
+        .topbar-actions {
+          gap: 5px;
+        }
+
+        .topbar-actions button {
+          min-height: 40px;
+        }
+
+        .topbar .availability-pill {
+          display: none;
+        }
+
+        .bento-grid .project-card,
+        .project-body,
+        .project-body > div {
+          min-width: 0;
+        }
+
+        .bento-grid .project-card.is-featured,
+        .bento-grid .project-card.is-split-row {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .project-title,
+        .project-summary,
+        .project-benchmark,
+        .project-stack-text,
+        .modal-title,
+        .modal-description,
+        .modal-benchmark,
+        .modal-highlights li,
+        .modal-tag {
+          overflow-wrap: anywhere;
+        }
+
+        .project-footer {
+          align-items: flex-start;
+          flex-wrap: wrap;
+          gap: 8px 12px;
+        }
+
+        .project-stack-text {
+          flex: 1 1 12rem;
+          min-width: 0;
+          white-space: normal;
+          overflow: visible;
+          text-overflow: clip;
+          line-height: 1.5;
+        }
+
+        .modal-backdrop {
+          align-items: stretch;
+          padding: 0;
+        }
+
+        .modal-dialog {
+          min-width: 0;
+          max-width: 100%;
+          max-height: 100dvh;
+          overflow-x: hidden;
+          overscroll-behavior: contain;
+          border: 0;
+          border-radius: 0;
+        }
+
+        .modal-close {
+          position: sticky;
+          top: max(8px, env(safe-area-inset-top));
+          inset-inline-end: auto;
+          width: 44px;
+          height: 44px;
+          margin: 8px 8px -52px auto;
+        }
+
+        .modal-visual {
+          padding: 12px;
+          max-height: 42dvh;
+        }
+
+        .modal-zoom-btn {
+          top: 8px;
+          left: 8px;
+          min-height: 44px;
+        }
+
+        .gallery-bar {
+          align-items: flex-start;
+          gap: 8px;
+          padding: 10px 12px;
+        }
+
+        .gallery-thumbs {
+          flex: 1 1 auto;
+          min-width: 0;
+          flex-wrap: wrap;
+          gap: 6px;
+          overflow: visible;
+        }
+
+        .gallery-thumb {
+          min-height: 36px;
+          max-width: 100%;
+          white-space: normal;
+          overflow-wrap: anywhere;
+          text-align: left;
+        }
+
+        .gallery-bar > span {
+          flex: none;
+          padding-top: 9px;
+          white-space: nowrap;
+        }
+
+        .modal-content {
+          padding: 18px 16px max(24px, env(safe-area-inset-bottom));
+        }
+
+        .modal-title {
+          line-height: 1.18;
+        }
+
+        .modal-description {
+          line-height: 1.6;
+        }
+
+        .modal-actions {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 8px;
+        }
+
+        .modal-actions .btn {
+          min-width: 0;
+          white-space: normal;
+          text-align: center;
+        }
+
+        .modal-actions .btn > span {
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+      }
     </style>
   </head>
   <body>
@@ -5174,6 +5334,7 @@
             </div>
           `;
 
+          modal.querySelector('.modal-dialog').scrollTop = 0;
           modal.classList.add('is-open');
           modal.setAttribute('aria-hidden', 'false');
           document.body.classList.add('modal-open');
