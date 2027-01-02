@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="MOULAYID — I build data pipelines and dashboards that help teams make better decisions. My work spans business operations, French open data, and tools for checking data quality.">
+<meta name="description" content="MOULAYID — Business analysis, data engineering and AI. Tested Python/SQL pipelines, decision-support dashboards and explainable automation.">
 <meta name="theme-color" content="#0b0e14">
 <title>MOULAYID — Data Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,80 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=9">
 <script src="site.js?v=5" defer></script>
-<style>
-.hero:has(.lead-preview){background:radial-gradient(ellipse at 82% 35%,#18304a,transparent 58%)}
-.hero .lead-preview{display:block;min-width:0;overflow:hidden;border:1px solid #536a85;border-radius:16px;background:#131f30;color:#edf5ff;box-shadow:0 20px 55px #0005}
-.lead-preview img,.feature-tile>img{display:block;width:100%;height:auto;object-fit:cover;object-position:top}
-.lead-preview>span{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
-.lead-preview>span>span,.featured .section-head>a,.feature-tile a{color:var(--accent)}
-.featured{padding-block:clamp(36px,6vw,78px)}
-.featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.feature-tile{overflow:hidden;min-width:0;background:#131f30;color:#edf5ff;border:1px solid #3c526d;border-radius:16px}
-.feature-tile>img{aspect-ratio:16/9}
-.feature-tile>div{padding:18px}
-.feature-tile h3{margin:0 0 7px;font-size:1.15rem;line-height:1.25}
-.feature-tile p{margin:0 0 10px;color:#c1cde0}
-.feature-tile a{font-weight:750}
-.apify-tile{background:linear-gradient(145deg,#172e46,#131f30 72%)}
-.apify-tile ul{list-style:none;padding:0;margin:0}
-.apify-tile li{padding-top:12px;margin-top:12px;border-top:1px solid #526886}
-@media(max-width:850px){.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.featured-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:no-preference){
- .hero-copy,.lead-preview{animation:homepage-enter .65s ease-out both}
- .lead-preview{animation-delay:.08s}
- .lead-preview img,.feature-tile>img{transition:transform .32s ease}
- .lead-preview:hover img,.lead-preview:focus-visible img,.feature-tile:hover>img{transform:scale(1.025)}
- @keyframes homepage-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-@media (min-width:621px) and (max-width:850px){
- .featured-grid .apify-tile{grid-column:1 / -1}
- .apify-tile ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-}
-@media (max-width:600px){
- .hero .hero-inner{padding-block:27px 24px;gap:19px}
- .hero .eyebrow{margin-bottom:10px;font-size:.67rem;letter-spacing:.08em}
- .hero h1{margin-bottom:9px}
- .hero .intro{margin:0 0 16px;font-size:1rem;line-height:1.55}
- .hero .hero-copy>.button{min-height:44px;padding:8px 13px}
- .hero .lead-preview{border-radius:12px}
- .lead-preview>span{padding:9px 11px;font-size:.82rem;gap:8px}
- .featured{padding-block:25px 32px}
- .featured .section-head{gap:4px 12px;margin-bottom:14px}
- .featured .section-head h2{margin-bottom:0}
- .featured-grid{gap:12px}
- .feature-tile{border-radius:12px}
- .feature-tile>div{padding:14px}
- .feature-tile p{line-height:1.5}
- .feature-tile>img{aspect-ratio:2/1}
-}
-@media (max-width:380px){
- .header .nav{display:grid;justify-items:start;gap:4px;padding-block:8px}
- .nav .home-nav{justify-content:flex-start;column-gap:9px}
-}
-
-.stack-ticker-copy,.stack-ticker-toggle{display:none}
-@media (prefers-reduced-motion:no-preference){
- .stack-ticker-enabled{overflow:hidden;padding-block:2px}
- .stack-ticker-enabled .stack-ticker-track{display:flex;width:max-content;animation:stack-ticker-right 48s linear infinite}
- .stack-ticker-enabled .stack-grid{display:flex;flex:none;gap:12px;padding-inline-end:12px}
- .stack-ticker-enabled .stack-grid>div{flex:none;width:clamp(210px,23vw,255px)}
- .stack-ticker-enabled[data-paused=true] .stack-ticker-track{animation-play-state:paused}
- .stack-ticker-toggle:not([hidden]){display:inline-block;margin-top:12px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}
- @keyframes stack-ticker-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
- .stack-ticker-enabled:hover .stack-ticker-track{animation-play-state:paused}
-}
-</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="wrap nav">
 <a class="brand" href="#" aria-label="MOULAYID, home"><span aria-hidden="true">&gt;_</span> MOULAYID</a>
-<nav class="home-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#stack">Stack</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://apify.com/moulayid">Apify ↗</a></nav>
+<nav class="home-nav" aria-label="Main navigation"><a href="#stack">Stack</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://apify.com/moulayid">Apify ↗</a></nav>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-inner">
@@ -94,35 +26,24 @@
 <p class="intro">Business analysis, data engineering and AI. Tested Python/SQL pipelines, decision-support dashboards and explainable automation.</p>
 <a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
 </div>
-<a class="lead-preview" href="projects/gridpulse-energy-forecasting-analytics/">
-<img src="screenshots/gridpulse-power-bi.webp" width="1484" height="836" alt="GridPulse dashboard showing French electricity demand and data completeness" fetchpriority="high">
-<span><strong>GridPulse</strong><span>Explore the project ↗</span></span>
-</a>
+<div class="terminal-window" aria-hidden="true">
+<div class="terminal-title"><span></span><span></span><span></span><b>portfolio.sh</b></div>
+<div class="terminal-body"><p><i>$</i> whoami</p><p class="terminal-output">MOULAYID</p><p><i>$</i> ls focus/</p><p class="terminal-output">data-science/ &nbsp; data-engineering/ &nbsp; analytics/</p><p><i>$</i> <span class="cursor"></span></p></div>
+</div>
 </div></section>
 
-<section class="featured" id="work" aria-labelledby="featured-heading"><div class="wrap">
-<div class="section-head"><h2 id="featured-heading">Featured projects</h2><a href="#project-catalogue">Browse all projects ↓</a></div>
-<div class="featured-grid">
-<article class="feature-tile">
-<img src="https://raw.githubusercontent.com/MOULAYID/order-to-cash-exception-lab/main/screenshots/overview.png" width="1440" height="900" alt="Order-to-Cash Exception Lab dashboard" loading="lazy">
-<div><h3>Order-to-Cash Exception Lab</h3><p>Measure where orders get stuck and compare interventions with reconciled SQL metrics.</p><a href="https://moulayid.github.io/order-to-cash-exception-lab/demo/">Open demo ↗</a></div>
-</article>
-<article class="feature-tile">
-<img src="https://raw.githubusercontent.com/MOULAYID/velora-fmcg-dashboard/main/velora-overview.png" width="1440" height="900" alt="Velora FMCG dashboard showing business performance" loading="lazy">
-<div><h3>Velora FMCG Dashboard</h3><p>Explore sales, inventory, margins, and route coverage for a fictional distributor.</p><a href="https://moulayid.github.io/velora-fmcg-dashboard/">Open demo ↗</a></div>
-</article>
-<article class="feature-tile apify-tile"><div>
-<h3>Apify Tools</h3>
-<ul>
-<li><a href="https://apify.com/moulayid/french-company-signals">French Company Signals ↗</a><p>Track new companies, insolvencies, and other changes using SIRENE and BODACC.</p></li>
-<li><a href="https://apify.com/moulayid/france-rge-watchlist">France RGE Watchlist ↗</a><p>Check installer qualifications and flag expirations using the ADEME register.</p></li>
+<section class="project-shortcuts" aria-labelledby="shortcuts-heading"><div class="wrap">
+<h2 id="shortcuts-heading">Start here</h2>
+<ul class="shortcut-grid">
+<li><a href="projects/order-to-cash-exception-lab/"><span>Business analysis</span><strong>Order-to-Cash Exception Lab →</strong></a></li>
+<li><a href="projects/velora-fmcg-dashboard/"><span>Business intelligence</span><strong>Velora FMCG →</strong></a></li>
+<li><a href="projects/gridpulse-energy-forecasting-analytics/"><span>Data engineering</span><strong>GridPulse <span aria-hidden="true">→</span></strong></a></li>
+<li><a href="projects/dataco-supply-chain/"><span>Business analytics</span><strong>DataCo Supply Chain <span aria-hidden="true">→</span></strong></a></li>
+<li><a href="projects/sqlcountercase/"><span>SQL data quality</span><strong>SQLCountercase <span aria-hidden="true">→</span></strong></a></li>
 </ul>
-</div></article>
-</div></div></section>
+</div></section>
 <section class="expertise" id="stack"><div class="wrap">
 <h2>Stack</h2>
-<div class="stack-ticker" id="stack-ticker">
-<div class="stack-ticker-track">
 <div class="stack-grid">
 <div><h3>Languages</h3><ul class="chips"><li>Python</li><li>SQL</li><li>DAX</li><li>TypeScript</li><li>JavaScript</li><li>PHP 8+</li></ul></div>
 <div><h3>Data &amp; modelling</h3><ul class="chips"><li>Pandas</li><li>NumPy</li><li>scikit-learn</li><li>pyAgrum</li></ul></div>
@@ -133,19 +54,6 @@
 <div><h3>DevOps</h3><ul class="chips"><li>Docker</li><li>Git</li><li>GitHub Actions</li><li>Linux &amp; Bash</li></ul></div>
 <div><h3>Testing &amp; design</h3><ul class="chips"><li>Playwright</li><li>Figma</li></ul></div>
 </div>
-<div class="stack-grid stack-ticker-copy" aria-hidden="true">
-<div><h3>Languages</h3><ul class="chips"><li>Python</li><li>SQL</li><li>DAX</li><li>TypeScript</li><li>JavaScript</li><li>PHP 8+</li></ul></div>
-<div><h3>Data &amp; modelling</h3><ul class="chips"><li>Pandas</li><li>NumPy</li><li>scikit-learn</li><li>pyAgrum</li></ul></div>
-<div><h3>Databases &amp; APIs</h3><ul class="chips"><li>PostgreSQL</li><li>SQLite</li><li>MariaDB / MySQL</li><li>FastAPI</li></ul></div>
-<div><h3>Dashboards &amp; BI</h3><ul class="chips"><li>Power BI</li><li>Power Query</li><li>Streamlit</li></ul></div>
-<div><h3>AI &amp; inference</h3><ul class="chips"><li>Claude / Anthropic</li><li>Hugging Face</li><li>OpenAI / ChatGPT</li><li>whisper.cpp</li></ul></div>
-<div><h3>Web &amp; extensions</h3><ul class="chips"><li>React</li><li>HTML5 &amp; CSS</li><li>Chrome Extensions API</li></ul></div>
-<div><h3>DevOps</h3><ul class="chips"><li>Docker</li><li>Git</li><li>GitHub Actions</li><li>Linux &amp; Bash</li></ul></div>
-<div><h3>Testing &amp; design</h3><ul class="chips"><li>Playwright</li><li>Figma</li></ul></div>
-</div>
-</div>
-</div>
-<button type="button" class="stack-ticker-toggle" aria-controls="stack-ticker" hidden>Pause stack ticker</button>
 <section class="expertise-row">
 <h3>Skills</h3>
 <ul class="skills-grid">
@@ -159,8 +67,8 @@
 <ul class="chips interest-chips"><li>AI agents</li><li>Data APIs</li><li>Analytics engineering</li><li>Missing data</li><li>Probabilistic modelling</li><li>Sports analytics</li><li>Supply chain analytics</li><li>Market microstructure</li></ul>
 </section>
 </div></section>
-<section class="work" id="project-catalogue"><div class="wrap">
-<div class="section-head"><h2>Project catalogue</h2></div>
+<section class="work" id="work"><div class="wrap">
+<div class="section-head"><h2>Projects</h2></div>
 <div class="project-controls" hidden>
 <div class="project-search" role="search" aria-label="Project catalogue">
 <div class="project-search-row">
@@ -187,7 +95,7 @@
 <p class="project-count" id="filter-status" role="status"></p>
 </div>
 <section class="selected-work" aria-labelledby="selected-projects">
-<h3 id="selected-projects">Projects with previews</h3>
+<h3 id="selected-projects">Selected projects</h3>
 <div class="grid">
 <article class="project-card" data-category="analytics engineering" data-status="live"><div class="preview"><img src="https://raw.githubusercontent.com/MOULAYID/order-to-cash-exception-lab/main/screenshots/overview.png" width="1440" height="900" alt="Order-to-Cash Exception Lab dashboard screenshot" loading="lazy"><span class="preview-label" aria-hidden="true">Project details →</span></div><div class="card"><div class="card-meta"><p class="eyebrow">BUSINESS ANALYSIS · PROCESS IMPROVEMENT</p><span class="status-badge status-live">Live</span></div><h4><a class="project-title" href="projects/order-to-cash-exception-lab/">Order-to-Cash Exception Lab</a></h4><p>Make exception handling measurable: synthetic orders, reconciled SQL KPIs, intervention scenarios, requirements traceability and UAT.</p><p class="tags">Python · SQL · DuckDB · Requirements · UAT</p><div class="project-actions"><a class="button" href="https://moulayid.github.io/order-to-cash-exception-lab/demo/">Open demo ↗</a><a class="code-link" href="https://github.com/MOULAYID/order-to-cash-exception-lab">View code ↗</a></div></div></article>
 <article class="project-card" data-category="analytics engineering" data-status="live"><div class="preview"><img src="https://raw.githubusercontent.com/MOULAYID/velora-fmcg-dashboard/main/velora-overview.png" width="1440" height="900" alt="Velora FMCG Dashboard dashboard screenshot" loading="lazy"><span class="preview-label" aria-hidden="true">Project details →</span></div><div class="card"><div class="card-meta"><p class="eyebrow">FMCG · BUSINESS INTELLIGENCE</p><span class="status-badge status-live">Live</span></div><h4><a class="project-title" href="projects/velora-fmcg-dashboard/">Velora FMCG Dashboard</a></h4><p>Analyze sales, regional attainment, route coverage, inventory, margins and marketing ROI across a fictional distributor.</p><p class="tags">Python · SQL · SQLite</p><div class="project-actions"><a class="button" href="https://moulayid.github.io/velora-fmcg-dashboard/">Open demo ↗</a><a class="code-link" href="https://github.com/MOULAYID/velora-fmcg-dashboard">View code ↗</a></div></div></article>
@@ -207,8 +115,6 @@
 <article class="project-card" data-category="tools"><div class="preview"><img src="screenshots/automatalab.webp" width="1097" height="1200" alt="AutomataLab web simulator showing an NFA state diagram and a step-by-step word trace" loading="lazy"><span class="preview-label" aria-hidden="true">Project details →</span></div><div class="card"><div class="card-meta"><p class="eyebrow">FORMAL LANGUAGES</p><span class="status-badge status-live" title="Public website or interactive demo">Live</span></div><h4><a class="project-title" href="projects/automatawithsimplegui/">AutomataLab</a></h4><p>Build and test deterministic and nondeterministic finite automata in a browser. Edit transitions, watch a word run step by step, and convert an NFA to a DFA.</p><div class="tags">JavaScript · HTML · CSS</div><div class="links"><a href="https://moulayid.github.io/AutomataLab/">Live demo ↗</a><a href="https://github.com/MOULAYID/AutomataLab" aria-label="View code for AutomataLab">View code ↗</a></div></div></article>
 </div></section>
 <section class="catalogue" aria-labelledby="all-projects"><h3 id="all-projects">More projects</h3><ul>
-<li class="catalogue-item" data-category="engineering tools" data-keywords="Apify · French open data"><div><div class="catalogue-heading"><h4><a class="catalogue-title" href="https://apify.com/moulayid/french-company-signals">French Company Signals</a></h4><span class="status-badge status-published" title="Published on Apify Store">Published</span></div><p>Track new French companies, insolvencies, and other changes using SIRENE and BODACC.</p><span class="repo-language">Apify</span></div></li>
-<li class="catalogue-item" data-category="engineering tools" data-keywords="Apify · French open data"><div><div class="catalogue-heading"><h4><a class="catalogue-title" href="https://apify.com/moulayid/france-rge-watchlist">France RGE Watchlist</a></h4><span class="status-badge status-published" title="Published on Apify Store">Published</span></div><p>Check installer qualifications and flag expirations using the ADEME register.</p><span class="repo-language">Apify</span></div></li>
 <li class="catalogue-item" data-category="ai" data-keywords="HTML · CSS · JavaScript"><div><div class="catalogue-heading"><h4><a class="catalogue-title" href="projects/ai-career-atlas/">AI Career Atlas <span aria-hidden="true">→</span></a></h4><span class="status-badge status-live" title="Public website or interactive demo">Live</span></div><p>AI Career Atlas: a free, open-source guide to 39 AI careers — what each role does, skills, roadmaps, curated learning resources, projects and interview prep.</p><span class="repo-language">HTML</span></div><div class="catalogue-links"><a href="https://moulayid.github.io/AI-Career-Atlas/">Open guide ↗</a><a href="https://github.com/MOULAYID/AI-Career-Atlas" aria-label="View code for AI Career Atlas">View code ↗</a></div></li>
 <li class="catalogue-item" data-category="ai modelling research" data-keywords="Genetic algorithms · Reinforcement learning"><div><div class="catalogue-heading"><h4><a class="catalogue-title" href="projects/alphagene/">Alphagene <span aria-hidden="true">→</span></a></h4><span class="status-badge status-fork" title="Fork of an upstream project">Fork</span></div><p>Alphagene: Applying Genetic Algorithms for Enhancing the Performance of Reinforcement Learning.</p><span class="repo-language">Fork</span></div><div class="catalogue-links"><a href="https://github.com/MOULAYID/Alphagene" aria-label="View code for Alphagene">View code ↗</a></div></li>
 <li class="catalogue-item" data-category="ai tools" data-keywords="Speech recognition · Sphinx4 · PocketSphinx"><div><div class="catalogue-heading"><h4><a class="catalogue-title" href="projects/cmusphinx/">CMU Sphinx <span aria-hidden="true">→</span></a></h4><span class="status-badge status-fork" title="Fork of an upstream project">Fork</span></div><p>CMU Sphinx - Speech Recognition Toolkit</p><span class="repo-language">Fork</span></div><div class="catalogue-links"><a href="https://github.com/MOULAYID/cmusphinx" aria-label="View code for CMU Sphinx">View code ↗</a></div></li>
@@ -236,37 +142,4 @@
 </div></section>
 </main>
 <footer><div class="wrap footer"><span>MOULAYID</span><a href="#">Back to top ↑</a></div></footer>
-<script>
-(() => {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (reducedMotion.matches || !("IntersectionObserver" in window) || !Element.prototype.animate) return;
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      observer.unobserve(entry.target);
-      if (!reducedMotion.matches) {
-        entry.target.animate(
-          [{ opacity: .7, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }],
-          { duration: 380, easing: "ease-out" }
-        );
-      }
-    }
-  }, { threshold: .12 });
-  for (const tile of document.querySelectorAll(".feature-tile")) observer.observe(tile);
-
-})();
-</script>
-<script>
-(() => {
-  const ticker = document.getElementById("stack-ticker");
-  const toggle = document.querySelector(".stack-ticker-toggle");
-  ticker.classList.add("stack-ticker-enabled");
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => {
-    const paused = ticker.dataset.paused !== "true";
-    ticker.dataset.paused = String(paused);
-    toggle.textContent = paused ? "Resume stack ticker" : "Pause stack ticker";
-  });
-})();
-</script>
 </body></html>
